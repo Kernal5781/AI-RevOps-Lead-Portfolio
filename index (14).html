@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aswathy N. Iyer — GTM Engineer & AI Systems Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ── TOKENS ───────────────────────────────────── */
+:root {
+  --white:   #ffffff;
+  --off:     #f7f6f4;
+  --stone:   #f0ede8;
+  --border:  #e2ddd7;
+  --border2: #ccc8c1;
+  --ink:     #1a1916;
+  --ink-2:   #4a4845;
+  --ink-3:   #9a9590;
+  --gold:    #9a7d52;
+  --gold-lt: #c4a97a;
+  --gold-bg: #faf7f2;
+  --teal:    #2d7d6f;
+  --r: 2px;
+}
+
+/* ── RESET ────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ── CURSOR ───────────────────────────────────── */
+#cur { position: fixed; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform .08s; }
+#cur-r { position: fixed; width: 24px; height: 24px; border: 1px solid rgba(154,125,82,.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width .2s, height .2s, opacity .2s; }
+.cxp #cur-r { width: 38px; height: 38px; }
+
+/* ── NAV ──────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 4rem;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.n-brand {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.15rem; font-weight: 500; letter-spacing: .01em;
+  color: var(--ink);
+}
+.n-links { display: flex; gap: 2.5rem; align-items: center; }
+.n-links a {
+  font-family: 'Inter', sans-serif;
+  font-size: .72rem; font-weight: 400; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-2);
+  transition: color .25s; position: relative;
+}
+.n-links a:hover, .n-links a.act { color: var(--ink); }
+.n-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width .25s ease;
+}
+.n-links a:hover::after, .n-links a.act::after { width: 100%; }
+.n-cta {
+  font-family: 'Inter', sans-serif;
+  font-size: .7rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--white); background: var(--ink);
+  padding: .5rem 1.3rem;
+  border: 1px solid var(--ink);
+  transition: all .25s;
+}
+.n-cta:hover { background: transparent; color: var(--ink); }
+
+/* ── HERO ─────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 10rem 4rem 6rem;
+  max-width: 1100px; margin: 0 auto;
+  position: relative;
+}
+
+.h-meta {
+  display: flex; align-items: center; gap: .75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 3rem;
+}
+.h-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--teal);
+  animation: blink 2.4s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.h-name {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(3.2rem, 6vw, 5.6rem);
+  font-weight: 400; line-height: 1.02; letter-spacing: -.02em;
+  color: var(--ink); margin-bottom: 1.6rem;
+}
+.h-name em { font-style: italic; color: var(--gold); }
+
+.h-role {
+  font-family: 'Inter', sans-serif;
+  font-size: .8rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 3.5rem;
+}
+
+/* THE ONE PROOF POINT */
+.h-proof {
+  display: flex; align-items: flex-start; gap: 3rem;
+  padding: 2.5rem 3rem;
+  background: var(--gold-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  max-width: 720px;
+  margin-bottom: 3.5rem;
+}
+.h-proof-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 3.5rem; font-weight: 500; line-height: 1;
+  color: var(--gold); white-space: nowrap;
+  flex-shrink: 0;
+}
+.h-proof-body {}
+.h-proof-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .5rem;
+}
+.h-proof-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.25rem; font-weight: 400; line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.h-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-solid {
+  font-family: 'Inter', sans-serif;
+  font-size: .7rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--white); background: var(--ink);
+  padding: .75rem 1.8rem; border: 1px solid var(--ink);
+  transition: all .25s;
+}
+.btn-solid:hover { background: transparent; color: var(--ink); }
+.btn-line {
+  font-family: 'Inter', sans-serif;
+  font-size: .7rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-2); background: transparent;
+  padding: .75rem 1.8rem; border: 1px solid var(--border2);
+  transition: all .25s;
+}
+.btn-line:hover { border-color: var(--ink); color: var(--ink); }
+
+/* ── DIVIDER LINE ─────────────────────────────── */
+.rule {
+  border: none; border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ── SECTION SCAFFOLD ─────────────────────────── */
+.sec { padding: 6rem 0; }
+.sec-inner { max-width: 1100px; margin: 0 auto; padding: 0 4rem; }
+
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: .7rem;
+}
+.sec-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+.sec-title {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 400; line-height: 1.1;
+  letter-spacing: -.01em; color: var(--ink); margin-bottom: 3rem;
+}
+.sec-title em { font-style: italic; color: var(--gold); }
+
+/* ── ABOUT / TABS ─────────────────────────────── */
+#about { background: var(--off); }
+
+.tab-row {
+  display: flex; border-bottom: 1px solid var(--border2);
+  margin-bottom: 3rem; gap: 0;
+}
+.tab-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: .72rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-3);
+  padding: .9rem 2rem;
+  background: transparent; border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.on { color: var(--ink); border-bottom-color: var(--gold); font-weight: 500; }
+
+.tab-pane { display: none; animation: tfade .3s ease; }
+.tab-pane.on { display: block; }
+@keyframes tfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Tab content grids */
+.tab-what {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.tw-card {
+  background: var(--white); padding: 2.5rem 2rem;
+  transition: background .25s;
+}
+.tw-card:hover { background: var(--gold-bg); }
+.tw-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .55rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.25rem;
+}
+.tw-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.35rem; font-weight: 500; line-height: 1.2;
+  color: var(--ink); margin-bottom: .75rem;
+}
+.tw-body {
+  font-size: .9rem; color: var(--ink-2); line-height: 1.7;
+}
+
+/* Tab delivered */
+.tab-delivered {}
+.del-hero {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start;
+  margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border);
+}
+.del-fig {
+  font-family: 'EB Garamond', serif;
+  font-size: 4.5rem; font-weight: 400; color: var(--gold); line-height: 1;
+}
+.del-fig sup { font-size: 1.8rem; }
+.del-context {
+  font-size: .95rem; color: var(--ink-2); line-height: 1.75; margin-top: .75rem;
+}
+.del-context strong { color: var(--ink); font-weight: 500; }
+.del-body {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.35rem; font-weight: 400; line-height: 1.6;
+  color: var(--ink-2);
+  padding-top: .5rem;
+}
+
+.del-systems { display: flex; flex-direction: column; gap: 1px; }
+.del-sys {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 2rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: padding-left .2s;
+}
+.del-sys:hover { padding-left: .5rem; }
+.del-sys-name {
+  font-size: .95rem; font-weight: 400; color: var(--ink);
+}
+.del-sys-impact {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--teal); white-space: nowrap;
+}
+
+/* Tab for you */
+.tab-foryou {}
+.fy-intro {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.25rem; font-weight: 400; line-height: 1.7;
+  color: var(--ink-2); max-width: 680px; margin-bottom: 3rem;
+}
+.fy-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+.fy-card {
+  background: var(--white); padding: 2rem 1.75rem;
+  transition: background .25s;
+}
+.fy-card:hover { background: var(--gold-bg); }
+.fy-q {
+  font-size: .88rem; font-weight: 500; color: var(--ink);
+  margin-bottom: .5rem; line-height: 1.4;
+}
+.fy-a {
+  font-size: .85rem; color: var(--ink-3); line-height: 1.65;
+}
+.fy-cta {
+  padding: 2rem 2.5rem;
+  background: var(--gold-bg);
+  border: 1px solid var(--border); border-left: 3px solid var(--gold);
+  display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+  flex-wrap: wrap;
+}
+.fy-cta-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.2rem; line-height: 1.5; color: var(--ink-2);
+}
+.fy-cta-text strong { color: var(--ink); }
+
+/* ── EXPERTISE ────────────────────────────────── */
+#expertise { background: var(--white); }
+
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+
+.skill-group { margin-bottom: 2.5rem; }
+.sg-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold); padding-bottom: .65rem;
+  border-bottom: 1px solid var(--border); margin-bottom: .9rem;
+}
+.sg-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem; letter-spacing: .06em;
+  padding: .28rem .75rem;
+  border: 1px solid var(--border2);
+  color: var(--ink-2);
+  transition: all .2s;
+}
+.chip:hover, .chip.f { border-color: var(--gold); color: var(--gold); background: var(--gold-bg); }
+
+.cert-stack { display: flex; flex-direction: column; }
+.cert-row {
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 1rem 0; border-bottom: 1px solid var(--border);
+  transition: padding-left .2s;
+}
+.cert-row:hover { padding-left: .4rem; }
+.cert-ico {
+  width: 30px; height: 30px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--off); border: 1px solid var(--border);
+  font-size: .9rem;
+}
+.cert-nm { font-size: .92rem; line-height: 1.3; color: var(--ink); }
+.cert-by {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .55rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-3); margin-top: .1rem;
+}
+.edu-block {
+  margin-top: 2rem; padding: 1.5rem;
+  background: var(--off); border: 1px solid var(--border);
+}
+.edu-nm { font-family: 'EB Garamond', serif; font-size: 1.05rem; margin-bottom: .2rem; }
+.edu-sub { font-family: 'JetBrains Mono', monospace; font-size: .57rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ── EXPERIENCE ───────────────────────────────── */
+#experience { background: var(--off); }
+
+.tl { position: relative; padding-left: 2rem; }
+.tl::before {
+  content: ''; position: absolute; left: 0; top: .6rem; bottom: 0;
+  width: 1px; background: linear-gradient(to bottom, var(--gold), var(--border));
+}
+.ti {
+  position: relative; margin-bottom: 3rem;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.ti.vis { opacity: 1; transform: none; }
+.ti::before {
+  content: ''; position: absolute; left: -2.38rem; top: .6rem;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold); border: 2px solid var(--white);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.ti-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .35rem;
+}
+.ti-role {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.4rem; font-weight: 500; margin-bottom: .15rem;
+}
+.ti-co {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: .9rem;
+}
+.ti-pts li {
+  font-size: .92rem; color: var(--ink-2); line-height: 1.7;
+  margin-bottom: .4rem; padding-left: 1.2rem; position: relative;
+}
+.ti-pts li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: .75rem; }
+
+/* ── CONTACT ──────────────────────────────────── */
+#contact {
+  background: var(--ink);
+  padding: 8rem 4rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+#contact::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(154,125,82,.1), transparent);
+  pointer-events: none;
+}
+.c-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold-lt); margin-bottom: 1.5rem;
+  position: relative; z-index: 1;
+}
+.c-head {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400; line-height: 1.05; letter-spacing: -.02em;
+  color: #f0ede8; margin-bottom: 1rem;
+  position: relative; z-index: 1;
+}
+.c-head em { font-style: italic; color: var(--gold-lt); }
+.c-sub {
+  font-size: 1rem; color: rgba(240,237,232,.5);
+  max-width: 440px; margin: 0 auto 3rem; line-height: 1.75;
+  position: relative; z-index: 1;
+}
+.c-btns {
+  display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  position: relative; z-index: 1; margin-bottom: 4rem;
+}
+.cb-gold {
+  font-family: 'Inter', sans-serif;
+  font-size: .7rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+  background: var(--gold-lt); color: var(--ink);
+  padding: .8rem 2rem; border: 1px solid var(--gold-lt);
+  transition: all .25s;
+}
+.cb-gold:hover { background: transparent; color: var(--gold-lt); }
+.cb-ghost {
+  font-family: 'Inter', sans-serif;
+  font-size: .7rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+  background: transparent; color: rgba(240,237,232,.55);
+  padding: .8rem 2rem; border: 1px solid rgba(240,237,232,.18);
+  transition: all .25s;
+}
+.cb-ghost:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
+.c-details {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .58rem; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(240,237,232,.3); line-height: 2.2;
+  position: relative; z-index: 1;
+}
+
+/* ── FOOTER ───────────────────────────────────── */
+footer {
+  background: #111110;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .55rem; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.2);
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+
+/* ── REVEAL ───────────────────────────────────── */
+.r { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.r.vis { opacity: 1; transform: none; }
+.d1 { transition-delay: .1s; } .d2 { transition-delay: .18s; }
+.d3 { transition-delay: .26s; } .d4 { transition-delay: .34s; }
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .n-links { display: none; }
+  #hero { padding: 7rem 1.5rem 4rem; }
+  .h-proof { flex-direction: column; gap: 1rem; padding: 1.75rem; }
+  .sec-inner { padding: 0 1.5rem; }
+  .tab-what, .fy-grid { grid-template-columns: 1fr; }
+  .del-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .exp-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .tl { padding-left: 1.5rem; }
+  .ti::before { left: -1.88rem; }
+  footer { flex-direction: column; gap: .35rem; text-align: center; }
+  .tab-row { overflow-x: auto; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- ── NAV ─────────────────────────────────────── -->
+<nav>
+  <span class="n-brand">Aswathy N. Iyer</span>
+  <div class="n-links">
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="mailto:aswathyniyer@gmail.com" class="n-cta">Work With Me</a>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────── -->
+<section id="hero">
+
+  <div class="h-meta">
+    <span class="h-dot"></span>
+    Available for consulting engagements
+  </div>
+
+  <h1 class="h-name">Aswathy <em>N. Iyer</em></h1>
+  <p class="h-role">GTM Engineer &nbsp;·&nbsp; AI Systems Architect &nbsp;·&nbsp; Revenue Operations</p>
+
+  <div class="h-proof">
+    <div class="h-proof-num">$1.25M<sup>+</sup></div>
+    <div class="h-proof-body">
+      <div class="h-proof-label">Annualized business value delivered</div>
+      <div class="h-proof-text">In measurable revenue impact — from fixing how organisations find prospects, close deals, and run their operations — built solo, deployed in production.</div>
+    </div>
+  </div>
+
+  <div class="h-btns">
+    <a href="#about" class="btn-solid">See the work</a>
+    <a href="#contact" class="btn-line">Start a conversation</a>
+  </div>
+
+</section>
+
+<hr class="rule">
+
+<!-- ── ABOUT / TABS ─────────────────────────────── -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+
+    <div class="sec-label r">About</div>
+    <h2 class="sec-title r d1">Eight years of building systems<br>that <em>move revenue.</em></h2>
+
+    <div class="tab-row r d2">
+      <button class="tab-btn on" data-tab="what">What I Do</button>
+      <button class="tab-btn" data-tab="delivered">What I've Delivered</button>
+      <button class="tab-btn" data-tab="foryou">What I Can Do For You</button>
+    </div>
+
+    <!-- TAB 1: What I Do -->
+    <div class="tab-pane on" id="tab-what">
+      <div class="tab-what">
+
+        <div class="tw-card">
+          <div class="tw-num">01 &nbsp;—&nbsp; GTM Engineering</div>
+          <div class="tw-title">I build the intelligence layer your go-to-market runs on.</div>
+          <div class="tw-body">From prospect scoring engines to outbound automation pipelines — I design systems that turn raw market data into structured, sales-ready intelligence. No manual research. No stale lists. Just signal.</div>
+        </div>
+
+        <div class="tw-card">
+          <div class="tw-num">02 &nbsp;—&nbsp; AI & Automation</div>
+          <div class="tw-title">Production AI systems, not proof-of-concepts.</div>
+          <div class="tw-body">LLM pipelines, document intelligence, discovery call analysis, CRM enrichment — I architect and ship AI systems that run live in enterprise revenue environments. Built without large engineering teams behind me.</div>
+        </div>
+
+        <div class="tw-card">
+          <div class="tw-num">03 &nbsp;—&nbsp; Revenue Operations</div>
+          <div class="tw-title">I remove the friction that slows revenue down.</div>
+          <div class="tw-body">Contract workflows, quote automation, pipeline visibility, forecasting accuracy — I identify where your revenue org bleeds time and money, and I build the systems that fix it permanently.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: Delivered -->
+    <div class="tab-pane" id="tab-delivered">
+
+      <div class="del-hero">
+        <div>
+          <div class="del-fig">$1.25M<sup>+</sup></div>
+          <div class="del-context" style="margin-top:.75rem">
+            Annualized business value delivered across<br>
+            <strong>6 production AI systems</strong> — solo architect,<br>
+            no dedicated engineering team.
+          </div>
+        </div>
+        <div class="del-body">
+          Across the revenue and intelligence stack — from how prospects are identified, scored, and reached, to how contracts are assembled and deals are tracked — I have built systems that replaced manual work with permanent, compounding automation.
+        </div>
+      </div>
+
+      <div class="del-systems">
+        <div class="del-sys">
+          <div class="del-sys-name">GTM Outbound Intelligence Engine — PitchBook → LLM → Apollo pipeline</div>
+          <div class="del-sys-impact">↑ Pipeline Quality · 80% Less Manual Research</div>
+        </div>
+        <div class="del-sys">
+          <div class="del-sys-name">PE Favorability Scoring Engine — 7,000+ firms scored across 4 tiers in Azure Cosmos DB</div>
+          <div class="del-sys-impact">Full PE Universe Coverage</div>
+        </div>
+        <div class="del-sys">
+          <div class="del-sys-name">Contract Assembly & Quote Automation — Salesforce CPQ + Apex</div>
+          <div class="del-sys-impact">45 min → 7 min · 85% Faster</div>
+        </div>
+        <div class="del-sys">
+          <div class="del-sys-name">Discovery Call Intelligence Pipeline — Chorus → LLM → CRM enrichment</div>
+          <div class="del-sys-impact">Zero Lost Insights · Fully Automated</div>
+        </div>
+        <div class="del-sys">
+          <div class="del-sys-name">AI Assessment Intelligence Platform — 51 PE prospects pre-qualified, automated pricing</div>
+          <div class="del-sys-impact">Replaced Manual Assessment Entirely</div>
+        </div>
+        <div class="del-sys">
+          <div class="del-sys-name">Azure Document Intelligence Pipeline — automated extraction, classification, routing</div>
+          <div class="del-sys-impact">Zero Manual Document Processing</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 3: For You -->
+    <div class="tab-pane" id="tab-foryou">
+
+      <p class="fy-intro">
+        If your revenue organisation is losing time, deals, or clarity to any of these — I've solved them before, in production, with results you can measure.
+      </p>
+
+      <div class="fy-grid">
+
+        <div class="fy-card">
+          <div class="fy-q">Your prospect data is stale, incomplete, or manually maintained.</div>
+          <div class="fy-a">I build live intelligence pipelines that pull, enrich, and score prospects automatically — so your team works from signal, not spreadsheets.</div>
+        </div>
+
+        <div class="fy-card">
+          <div class="fy-q">Sales and ops teams are misaligned. No shared truth on pipeline or forecast.</div>
+          <div class="fy-a">I design unified RevOps architectures — shared metrics, CRM structures, and reporting layers that give every team one version of the truth.</div>
+        </div>
+
+        <div class="fy-card">
+          <div class="fy-q">Your CRM holds data but generates no intelligence.</div>
+          <div class="fy-a">I build enrichment and scoring layers on top of your existing CRM — turning static records into live, scored, prioritised pipeline intelligence.</div>
+        </div>
+
+        <div class="fy-card">
+          <div class="fy-q">Quoting and contracts still depend on people instead of logic.</div>
+          <div class="fy-a">I automate contract assembly and quote generation using CPQ and Apex — removing the manual bottleneck that slows every deal close.</div>
+        </div>
+
+        <div class="fy-card">
+          <div class="fy-q">Discovery conversations disappear. No structured capture, no CRM follow-through.</div>
+          <div class="fy-a">I deploy call intelligence pipelines that extract buyer signals from every conversation and write them directly into your CRM — automatically.</div>
+        </div>
+
+        <div class="fy-card">
+          <div class="fy-q">You need AI in your revenue stack but have no engineering team to build it.</div>
+          <div class="fy-a">I architect and ship production AI systems without large teams. I've done it solo across complex enterprise environments. I can do it for yours.</div>
+        </div>
+
+      </div>
+
+      <div class="fy-cta">
+        <div class="fy-cta-text">
+          <strong>If any of this reflects what your organisation is navigating right now</strong> — I'd be glad to have a direct conversation about what's possible.
+        </div>
+        <a href="mailto:aswathyniyer@gmail.com" class="btn-solid">Get in Touch</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── EXPERTISE ────────────────────────────────── -->
+<section class="sec" id="expertise">
+  <div class="sec-inner">
+
+    <div class="sec-label r">Expertise</div>
+    <h2 class="sec-title r d1">Stack & <em>Credentials</em></h2>
+
+    <div class="exp-grid">
+      <div>
+        <div class="skill-group r d1">
+          <div class="sg-label">AI / ML / LLM</div>
+          <div class="sg-chips">
+            <span class="chip f">OpenAI API</span>
+            <span class="chip f">LLM Architecture</span>
+            <span class="chip f">Agentic AI</span>
+            <span class="chip">Azure AI Document Intelligence</span>
+            <span class="chip">TensorFlow</span>
+            <span class="chip">RAG Pipelines</span>
+            <span class="chip">Prompt Engineering</span>
+            <span class="chip">Mesa ABM</span>
+          </div>
+        </div>
+
+        <div class="skill-group r d2">
+          <div class="sg-label">Cloud & Data Infrastructure</div>
+          <div class="sg-chips">
+            <span class="chip f">Azure Cosmos DB</span>
+            <span class="chip f">Azure Functions</span>
+            <span class="chip">Azure Solution Architecture</span>
+            <span class="chip">Azure Developer</span>
+            <span class="chip">GitHub Pages</span>
+          </div>
+        </div>
+
+        <div class="skill-group r d3">
+          <div class="sg-label">CRM & Revenue Stack</div>
+          <div class="sg-chips">
+            <span class="chip f">Salesforce CPQ</span>
+            <span class="chip f">Apex</span>
+            <span class="chip">Salesforce Flows</span>
+            <span class="chip">SOQL</span>
+            <span class="chip">Chorus</span>
+            <span class="chip">Apollo.io</span>
+            <span class="chip">PitchBook API</span>
+          </div>
+        </div>
+
+        <div class="skill-group r d4">
+          <div class="sg-label">Languages</div>
+          <div class="sg-chips">
+            <span class="chip f">Python</span>
+            <span class="chip">SQL</span>
+            <span class="chip">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sg-label r" style="margin-bottom:1.25rem">Certifications</div>
+        <div class="cert-stack">
+
+          <div class="cert-row r d1">
+            <div class="cert-ico">🎓</div>
+            <div>
+              <div class="cert-nm">Supervised Machine Learning: Regression & Classification</div>
+              <div class="cert-by">Stanford University · Coursera</div>
+            </div>
+          </div>
+
+          <div class="cert-row r d1">
+            <div class="cert-ico">☁️</div>
+            <div>
+              <div class="cert-nm">Microsoft Azure Solution Architecture</div>
+              <div class="cert-by">Microsoft</div>
+            </div>
+          </div>
+
+          <div class="cert-row r d2">
+            <div class="cert-ico">🗄️</div>
+            <div>
+              <div class="cert-nm">Azure Cosmos DB Developer</div>
+              <div class="cert-by">Microsoft</div>
+            </div>
+          </div>
+
+          <div class="cert-row r d2">
+            <div class="cert-ico">⚙️</div>
+            <div>
+              <div class="cert-nm">Azure Developer Associate</div>
+              <div class="cert-by">Microsoft</div>
+            </div>
+          </div>
+
+          <div class="cert-row r d3">
+            <div class="cert-ico">🔷</div>
+            <div>
+              <div class="cert-nm">Salesforce CPQ Specialist</div>
+              <div class="cert-by">Salesforce</div>
+            </div>
+          </div>
+
+          <div class="cert-row r d3">
+            <div class="cert-ico">🐍</div>
+            <div>
+              <div class="cert-nm">Python Programming</div>
+              <div class="cert-by">Coursera</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="edu-block r d4">
+          <div class="sg-label" style="margin-bottom:.6rem">Education</div>
+          <div class="edu-nm">B.Tech — Electronics & Communications Engineering</div>
+          <div class="edu-sub">Amal Jyothi College of Engineering &nbsp;·&nbsp; 2011–2015</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ── EXPERIENCE ────────────────────────────────── -->
+<section class="sec" id="experience">
+  <div class="sec-inner">
+
+    <div class="sec-label r">Career</div>
+    <h2 class="sec-title r d1">Where I've <em>Built</em></h2>
+
+    <div class="tl">
+
+      <div class="ti">
+        <div class="ti-date">Jul 2024 – Present &nbsp;·&nbsp; 1 yr 10 mo</div>
+        <div class="ti-role">Assistant Manager, Sales Operations</div>
+        <div class="ti-co">Finance-as-a-Service &nbsp;·&nbsp; PE & VC Portfolio Sector</div>
+        <ul class="ti-pts">
+          <li>Sole architect of all production AI systems powering the revenue organisation — without dedicated engineering support</li>
+          <li>Designed and deployed PE Favorability Scoring Engine covering 7,000+ firms across 4 tiers in Azure Cosmos DB</li>
+          <li>Built end-to-end GTM Intelligence Engine (PitchBook → LLM → Apollo) powering the entire PE channel outbound motion</li>
+          <li>Developed AI Assessment Intelligence Platform — automated pre-qualification and pricing estimation for 51 PE prospects</li>
+          <li>Delivered $1.25M+ in annualized business value across automation, intelligence, and operations transformation</li>
+        </ul>
+      </div>
+
+      <div class="ti">
+        <div class="ti-date">Jul 2023 – Jul 2024 &nbsp;·&nbsp; 1 yr 1 mo</div>
+        <div class="ti-role">Senior Sales Analyst</div>
+        <div class="ti-co">Finance-as-a-Service &nbsp;·&nbsp; PE & VC Portfolio Sector</div>
+        <ul class="ti-pts">
+          <li>Built Contract Assembly & Quote Automation on Salesforce CPQ + Apex — turnaround reduced from ~45–60 min to ~7 min</li>
+          <li>Deployed Discovery Call Intelligence Pipeline: Chorus → LLM → automated CRM enrichment at scale</li>
+          <li>Launched Azure AI Document Intelligence pipeline — eliminated all manual document processing from revenue workflows</li>
+          <li>Implemented Propensity-to-Buy Scoring Engine with additive, multiplicative, and weighted boolean formula variants</li>
+        </ul>
+      </div>
+
+      <div class="ti">
+        <div class="ti-date">Feb 2021 – Jul 2023 &nbsp;·&nbsp; 2 yrs 6 mo</div>
+        <div class="ti-role">Business Development Manager</div>
+        <div class="ti-co">Tracxn &nbsp;·&nbsp; Bengaluru, Karnataka, India</div>
+        <ul class="ti-pts">
+          <li>Managed enterprise BD pipeline across technology and startup intelligence verticals</li>
+          <li>Developed market expansion strategies and managed high-value enterprise accounts</li>
+          <li>Deep exposure to PE/VC data platforms — directly informing later GTM intelligence architecture</li>
+        </ul>
+      </div>
+
+      <div class="ti">
+        <div class="ti-date">Sep 2018 – Nov 2019 &nbsp;·&nbsp; 1 yr 3 mo</div>
+        <div class="ti-role">Business Development Coordinator</div>
+        <div class="ti-co">ekaart Digital Systems Inc.</div>
+        <ul class="ti-pts">
+          <li>Led BD activities and client relationship management for digital systems products</li>
+          <li>Supported GTM execution and enterprise account strategy</li>
+        </ul>
+      </div>
+
+      <div class="ti">
+        <div class="ti-date">Feb 2015 – Jun 2018 &nbsp;·&nbsp; 3 yrs 5 mo</div>
+        <div class="ti-role">SQL Developer</div>
+        <div class="ti-co">ABNAR Software Technologies Pvt. Ltd.</div>
+        <ul class="ti-pts">
+          <li>Developed and maintained SQL databases for enterprise software products</li>
+          <li>Built the technical data architecture foundation underlying all later systems work</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ───────────────────────────────────── -->
+<section id="contact">
+  <div class="c-label">Work With Me</div>
+  <h2 class="c-head">Let's build something<br><em>that actually works.</em></h2>
+  <p class="c-sub">Available for consulting engagements in GTM engineering, AI systems architecture, and revenue operations. India-based, working globally.</p>
+
+  <div class="c-btns">
+    <a href="mailto:aswathyniyer@gmail.com" class="cb-gold">✉ &nbsp;aswathyniyer@gmail.com</a>
+    <a href="https://www.linkedin.com/in/aswathy-niyer-053559bb" target="_blank" class="cb-ghost">↗ &nbsp;LinkedIn</a>
+    <a href="tel:+919074100399" class="cb-ghost">📞 &nbsp;+91 9074 100 399</a>
+  </div>
+
+  <div class="c-details">
+    <div>Alappuzha, Kerala, India</div>
+    <div>Malayalam &nbsp;·&nbsp; English &nbsp;·&nbsp; Tamil &nbsp;·&nbsp; Hindi</div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Aswathy N. Iyer</span>
+  <span>GTM Engineer &nbsp;·&nbsp; AI Systems Architect &nbsp;·&nbsp; Revenue Operations</span>
+  <span>Kerala, India</span>
+</footer>
+
+<!-- ── SCRIPTS ───────────────────────────────────── -->
+<script>
+/* Cursor */
+const cur = document.getElementById('cur');
+const curR = document.getElementById('cur-r');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+});
+(function loop() {
+  rx += (mx - rx) * .12; ry += (my - ry) * .12;
+  curR.style.left = rx + 'px'; curR.style.top = ry + 'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a, button, .del-sys, .cert-row, .fy-card, .tw-card').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cxp'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cxp'));
+});
+
+/* Tabs */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('on');
+  });
+});
+
+/* Scroll reveal */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: .1 });
+document.querySelectorAll('.r, .ti').forEach(el => obs.observe(el));
+
+/* Nav active */
+const secs = document.querySelectorAll('section[id]');
+const nls  = document.querySelectorAll('.n-links a:not(.n-cta)');
+window.addEventListener('scroll', () => {
+  let cur2 = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur2 = s.id; });
+  nls.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur2));
+}, { passive: true });
+</script>
+</body>
+</html>
